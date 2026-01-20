@@ -1,0 +1,42 @@
+App.jsx
+
+import React from "react";
+
+ export default class App extends React.Component {
+  constructor() {
+    super();
+    this.state = {
+      count: 0,
+      user: [],
+    }
+  }
+  decrement() {
+    this.setState({count:this.state.count-1})
+  }
+  componentDidMount() {
+    console.log("component mounted")
+  }
+  render() {
+    return (
+      <div>
+       <button onClick={this.decrement.bind(this)} >Dec.</button>
+       <h1>count: {this.state.count}</h1> 
+       <button onClick={ ()=>this.setState({count:this.state.count+1}) } >Inc.</button>
+      </div>
+    )
+  }
+}
+
+
+--------------------------------------------------------------------------------------
+main.jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
